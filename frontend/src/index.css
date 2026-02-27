@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 160 84% 44%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 20% 80%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 12% 50%;
+
+    --accent: 200 80% 55%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 38 92% 12%;
+
+    --safe: 160 84% 44%;
+    --safe-foreground: 160 84% 8%;
+
+    --critical: 0 72% 55%;
+    --critical-foreground: 0 0% 100%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 160 84% 44%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 210 20% 80%;
+    --sidebar-primary: 160 84% 44%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 16% 16%;
+    --sidebar-accent-foreground: 210 20% 80%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 160 84% 44%;
+
+    --font-heading: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+
+    --gradient-primary: linear-gradient(135deg, hsl(160 84% 44%), hsl(200 80% 55%));
+    --gradient-critical: linear-gradient(135deg, hsl(0 72% 55%), hsl(20 90% 50%));
+    --gradient-warning: linear-gradient(135deg, hsl(38 92% 55%), hsl(25 90% 50%));
+    --gradient-card: linear-gradient(145deg, hsl(220 18% 12%), hsl(220 18% 8%));
+
+    --shadow-glow-safe: 0 0 20px hsl(160 84% 44% / 0.15);
+    --shadow-glow-warning: 0 0 20px hsl(38 92% 55% / 0.2);
+    --shadow-glow-critical: 0 0 30px hsl(0 72% 55% / 0.3);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .glow-safe {
+    box-shadow: var(--shadow-glow-safe);
+  }
+  .glow-warning {
+    box-shadow: var(--shadow-glow-warning);
+  }
+  .glow-critical {
+    box-shadow: var(--shadow-glow-critical);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-critical {
+    background: var(--gradient-critical);
+  }
+  .gradient-warning {
+    background: var(--gradient-warning);
+  }
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+}
+
+@keyframes pulse-critical {
+  0%, 100% { box-shadow: 0 0 15px hsl(0 72% 55% / 0.3); }
+  50% { box-shadow: 0 0 35px hsl(0 72% 55% / 0.6); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-pulse-critical {
+  animation: pulse-critical 1.5s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
